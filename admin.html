@@ -41,6 +41,7 @@
             <button type="button" id="discard">Discard unpublished changes</button>
           </div>
         </div>
+        <button type="button" id="bulk-open" class="secondary">⏱ Set times from one video</button>
         <button type="button" id="publish" class="primary">Publish…</button>
       </div>
     </section>
@@ -63,6 +64,33 @@
       </div>
     </section>
   </main>
+
+  <dialog id="bulk-dialog" aria-labelledby="bulk-title" class="bulk-dialog">
+    <form method="dialog">
+      <h2 id="bulk-title">Set times from one video</h2>
+      <p class="hint">Use one long video for many cases. Paste its link and a list of timestamps, one case per line, for example copied from the video description's chapters:
+        <code>1:23 OLL 27</code>, <code>OLL 5 - 4:05</code> or <code>12:40 T Perm</code>. Lines without a case (like <code>0:00 Intro</code>) are skipped.</p>
+      <div class="form-grid">
+        <label for="bulk-url">Video link</label>
+        <input id="bulk-url" type="text" placeholder="https://www.youtube.com/watch?v=…">
+        <label for="bulk-group">Plain numbers are</label>
+        <select id="bulk-group"><option value="oll">OLL cases</option><option value="f2l">F2L cases</option><option value="pll">PLL cases (names)</option></select>
+        <label for="bulk-text">Timestamps</label>
+        <textarea id="bulk-text" rows="9" spellcheck="false" placeholder="0:00 Intro&#10;0:45 OLL 1&#10;1:30 OLL 2&#10;…"></textarea>
+        <span></span>
+        <div class="bulk-opts">
+          <label class="check"><input type="checkbox" id="bulk-end" checked> Each case stops where the next timestamp starts</label>
+          <label class="check"><input type="checkbox" id="bulk-replace" checked> Replace cases that already have a video</label>
+        </div>
+      </div>
+      <div id="bulk-preview" class="bulk-preview" aria-live="polite"></div>
+      <div class="row dialog-actions">
+        <span class="spacer"></span>
+        <button value="cancel" class="secondary" formnovalidate>Cancel</button>
+        <button type="button" id="bulk-apply" class="primary" disabled>Apply</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="publish-dialog" aria-labelledby="publish-title">
     <form method="dialog" id="publish-form">

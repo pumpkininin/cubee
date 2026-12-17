@@ -5,6 +5,7 @@ import { SOLVED } from './cube.js';
 import { CASES, caseState, maskF2L } from './cases.js';
 import { renderIso, renderNet, renderTop } from './net.js';
 import { DRAFT_KEY, VIDEOS_PATH, canonicalUrl, embedUrl, parseYouTube, searchUrl } from './video.js';
+import { parseClock, parseTimestamps } from './timestamps.js';
 
 const DEFAULT_REPO = 'pumpkininin/cubee';
 const DEFAULT_BRANCH = 'main';
@@ -167,12 +168,21 @@ function renderPreview() {
       allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: true,
       referrerpolicy: 'strict-origin-when-cross-origin',
     }));
-    const start = el('input', { type: 'number', min: '0', step: '1', value: String(video.start), id: 'pv-start', 'aria-label': 'Start time in seconds' });
-    const apply = () => setLink(c.id, canonicalUrl({ id: video.id, start: Math.max(0, parseInt(start.value, 10) || 0) }));
+    const toSec = (v) => (/^\d+(:\d{1,2}){0,2}$/.test(v.trim()) ? parseClock(v.trim()) : null);
+    const start = el('input', { type: 'text', inputmode: 'numeric', class: 'time-in', value: fmt(video.start), id: 'pv-start', 'aria-label': 'Start time, minutes:seconds' });
+    const end = el('input', { type: 'text', inputmode: 'numeric', class: 'time-in', value: video.end ? fmt(video.end) : '', placeholder: 'end of video', id: 'pv-end', 'aria-label': 'End time, minutes:seconds' });
+    const apply = () => {
+      const a = toSec(start.value) ?? video.start;
+      const b = end.value.trim() ? toSec(end.value) : null;
+      setLink(c.id, canonicalUrl({ id: video.id, start: a, end: b && b > a ? b : null }));
+    };
     start.addEventListener('change', apply);
+    end.addEventListener('change', apply);
     parts.push(
       el('div', { class: 'row' },
-        el('label', { for: 'pv-start' }, 'Start at'), start, el('span', { class: 'hint' }, `seconds (${fmt(video.start)})`)),
+        el('label', { for: 'pv-start' }, 'Start at'), start,
+        el('label', { for: 'pv-end' }, 'End at'), end,
+        el('span', { class: 'hint' }, 'm:ss')),
       el('div', { class: 'row' },
         el('a', { class: 'button-like', href: link, target: '_blank', rel: 'noopener' }, 'Open on YouTube ↗'),
         el('a', { class: 'button-like', href: searchUrl(query), target: '_blank', rel: 'noopener' }, 'Find another ↗'),
@@ -194,7 +204,7 @@ function renderPreview() {
   $('preview').replaceChildren(...parts);
 }
 
-const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const fmt = (s) => (s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}` : `${Math.floor(s / 60)}`) + `:${String(s % 60).padStart(2, '0')}`;
 
 // ---- summary ---------------------------------------------------------------------
 
@@ -348,6 +358,57 @@ function wirePublish() {
   });
 }
 
+// ---- one video, many cases ------------------------------------------------------------
+
+function wireBulk() {
+  const dlg = $('bulk-dialog');
+  let result = null;
+  const preview = () => {
+    const video = parseYouTube($('bulk-url').value);
+    result = parseTimestamps($('bulk-text').value, { defaultGroup: $('bulk-group').value });
+    const known = result.matches.filter((m) => rows.has(m.id));
+    const box = $('bulk-preview');
+    const parts = [];
+    if ($('bulk-url').value.trim() && !video) parts.push(el('p', { class: 'bad' }, 'The link is not a YouTube video.'));
+    if (known.length) {
+      const replace = $('bulk-replace').checked;
+      const kept = known.filter((m) => !replace && draft[m.id]).length;
+      parts.push(el('p', {}, el('span', { class: 'ok' }, `${known.length} case${known.length === 1 ? '' : 's'} found`),
+        kept ? ` (${kept} already have a video and will be kept)` : '',
+        result.skipped.length ? `, ${result.skipped.length} line${result.skipped.length === 1 ? '' : 's'} skipped` : ''));
+      parts.push(el('ul', {}, known.map((m) => el('li', {},
+        el('span', {}, rows.get(m.id).c.name),
+        el('span', {}, `${fmt(m.start)}${$('bulk-end').checked && m.end ? ` – ${fmt(m.end)}` : ''}`)))));
+    } else if ($('bulk-text').value.trim()) {
+      parts.push(el('p', { class: 'bad' }, 'No cases found. Each line needs a time like 1:23 and a case like OLL 27.'));
+    }
+    box.replaceChildren(...parts);
+    $('bulk-apply').disabled = !video || !known.length;
+  };
+  $('bulk-open').addEventListener('click', () => { preview(); dlg.showModal(); });
+  for (const id of ['bulk-url', 'bulk-text']) $(id).addEventListener('input', preview);
+  for (const id of ['bulk-group', 'bulk-end', 'bulk-replace']) $(id).addEventListener('change', preview);
+  $('bulk-apply').addEventListener('click', () => {
+    const video = parseYouTube($('bulk-url').value);
+    if (!video || !result) return;
+    const withEnd = $('bulk-end').checked;
+    const replace = $('bulk-replace').checked;
+    let n = 0;
+    for (const m of result.matches) {
+      if (!rows.has(m.id) || (!replace && draft[m.id])) continue;
+      draft[m.id] = canonicalUrl({ id: video.id, start: m.start, end: withEnd ? m.end : null });
+      typed.delete(m.id);
+      n++;
+    }
+    saveDraft();
+    for (const id of rows.keys()) updateRow(id);
+    applyFilters();
+    renderPreview();
+    dlg.close();
+    $('changes').textContent = `${n} case${n === 1 ? '' : 's'} updated, not published yet`;
+  });
+}
+
 // ---- start -------------------------------------------------------------------------
 
 async function start() {
@@ -374,6 +435,7 @@ async function start() {
   buildList();
   wireMenu();
   wirePublish();
+  wireBulk();
   $('search').addEventListener('input', applyFilters);
   $('filter').addEventListener('change', applyFilters);
   updateSummary();

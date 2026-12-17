@@ -40,7 +40,9 @@ All pages have a light and a dark theme (the moon/sun button; the default follow
 `admin.html` lists all 120 cases (cross, 41 F2L, 57 OLL, 21 PLL), each with a picture and its
 algorithm. Paste a YouTube link into each case and the video previews next to the list. A time
 in the link (`t=95`, `t=1m35s`) becomes the video's start time, so one long tutorial can cover
-many cases. Your edits stay as a draft in the browser until you **Publish**, which commits
+many cases. **Set times from one video** fills many cases at once: paste one video link and its
+chapter list (`1:23 OLL 27`, `12:40 T Perm`…) and each case gets its own start and end time, so
+it plays only its part of the video. Your edits stay as a draft in the browser until you **Publish**, which commits
 `src/data/videos.json` to GitHub (or download the file and commit it yourself). See
 [DEPLOY.md](DEPLOY.md).
 

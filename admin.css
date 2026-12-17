@@ -63,3 +63,14 @@ dialog h2 { margin: 0 0 6px; font-size: 20px; }
 .spacer { flex: 1; }
 #publish-status.error { color: var(--danger); font-weight: 600; }
 #publish-status.ok { color: var(--ok); font-weight: 600; }
+.time-in { width: 84px; font-family: var(--mono) !important; }
+.bulk-dialog { width: min(680px, 96vw); }
+.bulk-dialog textarea { width: 100%; font: 13px/1.5 var(--mono); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; resize: vertical; }
+.bulk-dialog select, .bulk-dialog input[type=text] { width: 100%; }
+.bulk-opts { display: grid; gap: 6px; }
+.bulk-preview { margin-top: 12px; font-size: 14px; }
+.bulk-preview .ok { color: var(--ok); font-weight: 700; }
+.bulk-preview .bad { color: var(--danger); font-weight: 600; }
+.bulk-preview ul { margin: 6px 0 0; padding: 0; list-style: none; max-height: 180px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; font: 12.5px var(--mono); }
+.bulk-preview li { padding: 4px 10px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
+.bulk-preview li:last-child { border-bottom: none; }

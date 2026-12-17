@@ -53,12 +53,14 @@ export function parseYouTube(url) {
     const m = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(t);
     if (m) start = (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
   }
-  return { id, start };
+  const endRaw = u.searchParams.get('end');
+  const end = endRaw && /^\d+$/.test(endRaw) ? parseInt(endRaw, 10) : null;
+  return end && end > start ? { id, start, end } : { id, start };
 }
 
-/** A tidy link for storing: https://www.youtube.com/watch?v=ID[&t=SECONDS]. */
-export const canonicalUrl = ({ id, start }) => `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}` : ''}`;
+/** A tidy link for storing: https://www.youtube.com/watch?v=ID[&t=START][&end=END] (end is used by the embed). */
+export const canonicalUrl = ({ id, start, end }) => `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}` : ''}${end ? `&end=${end}` : ''}`;
 
 export const videoFor = (caseId) => (caseId ? parseYouTube(videos[caseId]) : null);
-export const embedUrl = ({ id, start }) => `https://www.youtube-nocookie.com/embed/${id}?rel=0${start ? `&start=${start}` : ''}`;
+export const embedUrl = ({ id, start, end }) => `https://www.youtube-nocookie.com/embed/${id}?rel=0${start ? `&start=${start}` : ''}${end ? `&end=${end}` : ''}`;
 export const searchUrl = (query) => `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
