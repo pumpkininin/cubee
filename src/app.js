@@ -281,6 +281,9 @@ function renderDetail() {
   } else {
     body.push(el('p', { class: 'legend' }, 'Nothing to do in this step.'));
   }
+  if (st.caseId && ['F2L', 'OLL', 'PLL'].includes(st.stage)) {
+    body.push(el('p', {}, el('a', { href: `algorithms.html#stage=${st.stage.toLowerCase()}&case=${st.caseId}` }, `See this case in the ${st.stage} algorithm list →`)));
+  }
   body.push(renderVideo(st));
   $('detail').replaceChildren(...body);
   highlightMoves();

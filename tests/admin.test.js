@@ -15,8 +15,8 @@ test('reads the usual YouTube link shapes', () => {
   assert.equal(canonicalUrl({ id: 'abc123def45', start: 90 }), 'https://www.youtube.com/watch?v=abc123def45&t=90');
 });
 
-test('case list has 120 unique ids', () => {
-  assert.equal(CASES.length, 1 + 41 + 57 + 21);
+test('case list has 123 unique ids', () => {
+  assert.equal(CASES.length, 1 + 41 + 57 + 21 + 3);
   assert.equal(new Set(CASES.map((c) => c.id)).size, CASES.length);
   assert.ok(CASES.some((c) => c.id === 'pll-y'));
 });

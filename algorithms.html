@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cubee algorithms: F2L, OLL and PLL</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('cubee.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="algorithms.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><svg viewBox="0 0 30 30" width="28" height="28" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#15171c"/><g transform="translate(3 3)"><rect width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="8" width="7" height="7" rx="1.6" fill="#c41e3a"/><rect x="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect y="8" width="7" height="7" rx="1.6" fill="#0051ba"/><rect x="8" y="8" width="7" height="7" rx="1.6" fill="#fff"/><rect x="16" y="8" width="7" height="7" rx="1.6" fill="#ff6a13"/><rect y="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect x="8" y="16" width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="16" y="16" width="7" height="7" rx="1.6" fill="#c41e3a"/></g></svg><span>Cubee</span></a>
+      <div class="nav-links"><a href="index.html">Solver</a><a href="algorithms.html" aria-current="page">Algorithms</a><a href="timer.html">Timer</a><a href="admin.html">Videos</a></div>
+      <span class="nav-spacer"></span>
+      <button type="button" id="theme-toggle" class="icon-btn secondary" aria-label="Switch theme">☾</button>
+    </div>
+  </nav>
+  <header class="page-head">
+    <h1>Algorithms</h1>
+    <p>Choose the step you are learning. Every case shows its picture, the main algorithm and alternatives. Open a case to watch it on a 3D cube and see its finger-trick video.</p>
+  </header>
+
+  <main>
+    <section class="panel algo-bar" aria-label="Choose what to show">
+      <div class="algo-row">
+        <div class="seg stage-seg" role="tablist" aria-label="Step" id="stage-tabs"></div>
+        <div class="seg" role="tablist" aria-label="F2L slot" id="slot-tabs" hidden></div>
+      </div>
+      <p class="hint slot-note" id="slot-note" hidden></p>
+      <div class="algo-row">
+        <div class="chips" id="subset-chips" role="group" aria-label="Filter by shape"></div>
+      </div>
+      <div class="algo-row">
+        <input type="search" id="algo-search" placeholder="Search, e.g. 27, sune, T perm, R U R'" aria-label="Search algorithms">
+        <label class="check"><input type="checkbox" id="hide-learned"> Hide learned</label>
+        <span id="algo-count" class="hint" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <div id="algo-list"></div>
+  </main>
+
+  <dialog id="case-dialog" aria-labelledby="cd-title">
+    <div class="cd-head">
+      <div>
+        <div class="cd-stage" id="cd-stage"></div>
+        <h2 id="cd-title"></h2>
+        <p id="cd-sub" class="hint"></p>
+      </div>
+      <button type="button" class="icon-btn secondary" id="cd-close" aria-label="Close">✕</button>
+    </div>
+    <div class="cd-body">
+      <div class="cd-cube">
+        <div id="cd-3d"></div>
+        <div class="controls">
+          <button type="button" id="cd-reset" title="Back to the start" aria-label="Back to the start">⏮</button>
+          <button type="button" id="cd-back" aria-label="Back one move">◀</button>
+          <button type="button" id="cd-play">▶ Play</button>
+          <button type="button" id="cd-fwd" aria-label="Forward one move">▶</button>
+        </div>
+        <div id="cd-moves" class="moves cd-moves" aria-label="Moves"></div>
+        <div id="cd-alts"></div>
+      </div>
+      <div class="cd-video" id="cd-video"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="src/theme.js"></script>
+  <script type="module" src="src/algorithms.js"></script>
+</body>
+</html>

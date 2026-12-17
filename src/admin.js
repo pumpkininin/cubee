@@ -10,7 +10,7 @@ const DEFAULT_REPO = 'pumpkininin/cubee';
 const DEFAULT_BRANCH = 'main';
 const GH_KEY = 'cubee.admin.github';
 const TOKEN_KEY = 'cubee.admin.token';
-const GROUPS = ['All', 'Cross', 'F2L', 'OLL', 'PLL'];
+const GROUPS = ['All', 'Cross', 'F2L', 'OLL', 'PLL', 'EOLL'];
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -64,7 +64,7 @@ function picture(c, size) {
   const box = el('div');
   if (c.group === 'Cross') renderNet(box, SOLVED, { size: size / 3, label: 'Cross' });
   else if (c.group === 'F2L') renderIso(box, maskF2L(caseState(c.alg)), { size, label: `${c.name} picture` });
-  else renderTop(box, caseState(c.alg), { size, orientationOnly: c.group === 'OLL', label: `${c.name} picture` });
+  else renderTop(box, caseState(c.alg), { size, orientationOnly: c.group !== 'PLL', edgesOnly: c.group === 'EOLL', label: `${c.name} picture` });
   return box;
 }
 

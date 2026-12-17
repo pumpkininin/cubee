@@ -79,3 +79,17 @@ test('handles a solved cube and other cross colours', () => {
     assert.ok(C.isCrossSolved(r.steps[0].after, color));
   }
 });
+
+test('2-look edge algorithms orient exactly the edges their names say', async () => {
+  const { EOLL, TWO_LOOK, CASES, setupState } = await import('../src/cases.js');
+  const badEdges = { 'eoll-line': 2, 'eoll-l': 2, 'eoll-dot': 4 };
+  for (const c of EOLL) {
+    const s = setupState(c.alg);
+    assert.ok(C.isCrossSolved(s, 'W') && C.solvedSlotKeys(s, 'W').length === 4, `${c.id} keeps F2L`);
+    const top = C.centerColor(s, 0);
+    const bad = C.EDGES.filter((e) => e.some((i) => C.faceOf(i) === 0)).filter((e) => s[e.find((i) => C.faceOf(i) === 0)] !== top);
+    assert.equal(bad.length, badEdges[c.id], c.id);
+  }
+  const ids = new Set(CASES.map((c) => c.id));
+  for (const step of TWO_LOOK) for (const id of step.ids) assert.ok(ids.has(id), id);
+});

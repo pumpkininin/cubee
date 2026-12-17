@@ -45,7 +45,7 @@ export function renderNet(container, state, { size = 18, onSticker = null, label
  * Top-down picture of the last layer: the U face plus the top row of each side.
  * With `orientationOnly`, every sticker that is not the U colour is drawn grey (OLL style).
  */
-export function renderTop(container, state, { size = 12, orientationOnly = false, label = 'Top layer' } = {}) {
+export function renderTop(container, state, { size = 12, orientationOnly = false, edgesOnly = false, label = 'Top layer' } = {}) {
   const grid = document.createElement('div');
   grid.className = 'top-view';
   grid.style.setProperty('--n', `${size}px`);
@@ -62,7 +62,8 @@ export function renderTop(container, state, { size = 12, orientationOnly = false
       if (idx !== undefined) {
         const c = state[idx];
         cell.className = Math.abs(gx) === 2 || Math.abs(gz) === 2 ? 'tv-side' : 'tv-face';
-        cell.dataset.c = orientationOnly && c !== top ? 'X' : c;
+        const isCorner = (Math.abs(gx) >= 1 && Math.abs(gz) >= 1);
+        cell.dataset.c = (edgesOnly && isCorner) || (orientationOnly && c !== top) ? 'X' : c;
       }
       grid.appendChild(cell);
     }

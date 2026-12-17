@@ -13,6 +13,14 @@ For every step it shows:
 - **A finger-trick video**: the video chosen for that case, embedded on the page. Cases without
   a video show a YouTube search for that exact case.
 
+## Algorithms
+
+`algorithms.html` lists every algorithm by step: **F2L** (41 cases, for each of the four slots),
+**OLL** (57), **PLL** (21) and a **Beginner 2-look** set (3 edge cases, the 7 corner cases, then T, Y,
+Ua, Ub, H and Z). Filter by shape, search by name or moves, and tick cases as *learned* (saved in
+the browser). Opening a case plays it on a 3D cube from the case to solved, lets you switch between
+its alternative algorithms, and shows its finger-trick video. Each solver step links to its case.
+
 ## Timer
 
 `timer.html` is a speedcubing timer. It shows a random 20-move scramble and a picture of the
@@ -83,6 +91,7 @@ scrambles, step by step.
 | `src/cubeview.js`, `src/net.js` | 3D cube and flat net |
 | `src/app.js`, `index.html`, `styles.css` | The solver page |
 | `src/admin.js`, `admin.html`, `admin.css` | The admin page for video links |
+| `src/algorithms.js`, `algorithms.html`, `algorithms.css` | The algorithm list |
 | `src/timer.js`, `timer.html`, `timer.css` | The timer page |
 | `src/stats.js` | Timer averages (ao5, ao12…) and time formatting |
 | `src/theme.js` | Light/dark theme switch |

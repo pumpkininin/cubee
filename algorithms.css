@@ -1,0 +1,53 @@
+.algo-bar { display: grid; gap: 12px; position: sticky; top: 60px; z-index: 5; padding: 16px 20px; }
+.algo-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.algo-row input[type=search] { flex: 1; min-width: 220px; }
+.stage-seg button { font-size: 15px; padding: 8px 16px; }
+.check { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border-radius: 999px; padding: 5px 12px; font-size: 13px; background: var(--panel-2); }
+.chip[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+.algo-section { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 4px 10px; }
+.algo-section:first-child { margin-top: 0; }
+.algo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.algo-card { --stage: var(--accent); display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); align-items: center; }
+.algo-card[data-group=F2L] { --stage: var(--c-f2l); } .algo-card[data-group=OLL], .algo-card[data-group=EOLL] { --stage: var(--c-oll); } .algo-card[data-group=PLL] { --stage: var(--c-pll); }
+.algo-card.learned { border-color: color-mix(in srgb, var(--ok) 50%, var(--line)); }
+.algo-pic { width: 112px; height: 112px; padding: 0; display: grid; place-items: center; background: var(--panel-2); border-radius: 12px; }
+.algo-pic:hover { border-color: var(--stage); }
+.algo-info { min-width: 0; display: grid; gap: 4px; }
+.algo-name { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.algo-name h3 { margin: 0; font-size: 17px; }
+.algo-sub { font-size: 12.5px; color: var(--muted); }
+.algo-alg { font: 650 15px/1.4 var(--mono); color: var(--ink); margin: 4px 0; word-spacing: .12em; }
+.algo-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
+.algo-actions button, .link-btn { padding: 5px 10px; font-size: 13px; border-radius: 8px; }
+.link-btn { text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--panel-2); }
+.link-btn:hover { border-color: var(--accent); }
+.more { font-size: 12px; margin: 0; }
+.learn { font-size: 12px; padding: 3px 9px; border-radius: 999px; color: var(--muted); background: var(--panel-2); white-space: nowrap; }
+.learn[aria-pressed=true] { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 50%, transparent); background: color-mix(in srgb, var(--ok) 10%, var(--panel)); font-weight: 700; }
+.empty-list { text-align: center; padding: 30px; }
+@media (max-width: 720px) { .algo-bar { position: static; } .algo-grid { grid-template-columns: 1fr; } .algo-card { grid-template-columns: 96px minmax(0, 1fr); } .algo-pic { width: 96px; height: 96px; } }
+
+/* case dialog */
+#case-dialog { width: min(1000px, 96vw); max-height: 94vh; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; background: var(--panel); color: var(--ink); box-shadow: 0 24px 70px rgba(0, 0, 0, .35); }
+#case-dialog::backdrop { background: rgba(10, 14, 22, .55); }
+.cd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cd-head h2 { margin: 2px 0 0; font-size: 24px; }
+.cd-head .hint { margin: 2px 0 0; }
+.cd-stage { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.cd-body { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 22px; margin-top: 12px; }
+@media (max-width: 820px) { .cd-body { grid-template-columns: 1fr; } }
+.cd-cube { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+.cd-cube .cube3d { height: 260px; }
+.cd-moves { justify-content: center; }
+.cd-alt-list { display: grid; gap: 4px; margin-top: 8px; }
+.cd-alt-list .hint { margin: 4px 0; }
+.alt { text-align: left; font: 13px var(--mono); padding: 6px 10px; }
+.alt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.cd-video h3 { margin: 0 0 10px; font-size: 17px; }
+.cd-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.cd-novideo { border: 2px dashed var(--line); border-radius: 12px; padding: 28px 16px; text-align: center; }
+.slot-note { margin: 0; }
+@media (max-width: 720px) { .algo-bar .seg { width: 100%; } .algo-bar .seg button { flex: 1; padding: 8px 4px; } }

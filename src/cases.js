@@ -20,12 +20,43 @@ export function caseState(alg) {
   return s;
 }
 
+// Two-look OLL, step 1 (orient the edges). Not in the source data; checked by the tests.
+export const EOLL = [
+  { id: 'eoll-line', group: 'EOLL', name: 'Edges: line', subset: '2-look OLL step 1', alg: "F R U R' U' F'" },
+  { id: 'eoll-l', group: 'EOLL', name: 'Edges: L shape', subset: '2-look OLL step 1', alg: "f R U R' U' f'" },
+  { id: 'eoll-dot', group: 'EOLL', name: 'Edges: dot', subset: '2-look OLL step 1', alg: "F R U R' U' F' f R U R' U' f'" },
+];
+
 export const CASES = [
   { id: 'cross', group: 'Cross', name: 'Cross', subset: 'general tips', alg: '' },
   ...ALGS.f2l.map((c) => ({ id: c.id, group: 'F2L', name: c.name, subset: c.subset, alg: c.algs.fr[0] })),
   ...ALGS.oll.map((c) => ({ id: c.id, group: 'OLL', name: c.name, subset: c.subset.replace(/-/g, ' '), alg: c.algs[0] })),
   ...ALGS.pll.map((c) => ({ id: pllId(c), group: 'PLL', name: pllName(c), subset: c.subset.replace(/-/g, ' '), alg: c.algs[0] })),
+  ...EOLL,
 ];
+
+/**
+ * The beginner "4-look last layer": two looks for OLL, two for PLL. Each step lists the case
+ * ids it needs (OLL 21–27 are the seven corner cases; T and Y fix corners; U, H, Z fix edges).
+ */
+export const TWO_LOOK = [
+  { title: '1. Orient the edges (yellow cross)', ids: ['eoll-dot', 'eoll-l', 'eoll-line'] },
+  { title: '2. Orient the corners (yellow face)', ids: ['oll-21', 'oll-22', 'oll-23', 'oll-24', 'oll-25', 'oll-26', 'oll-27'] },
+  { title: '3. Permute the corners', ids: ['pll-t', 'pll-y'] },
+  { title: '4. Permute the edges', ids: ['pll-ua', 'pll-ub', 'pll-h', 'pll-z'] },
+];
+
+/** The cube a case algorithm starts from, in the same frame the algorithm ends in (yellow up). */
+export function setupState(alg) {
+  return applyMoves(applyMoves(SOLVED, 'z2'), invertAlg(parseAlg(alg)));
+}
+
+// Turn the whole cube so a slot sits at front-right, for drawing F2L cases.
+const SLOT_VIEW = { fr: '', fl: "y'", bl: 'y2', br: 'y' };
+export function f2lPictureState(alg, slot = 'fr') {
+  const s = caseState(alg);
+  return maskF2L(SLOT_VIEW[slot] ? applyMoves(s, SLOT_VIEW[slot]) : s);
+}
 
 /**
  * F2L picture style: keep the colours of the pair being solved (the front-right slot's
