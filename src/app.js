@@ -293,7 +293,11 @@ function renderVideo(st) {
   } else {
     box.append(el('p', { class: 'hint' }, 'No video is saved for this case yet. Search YouTube, then paste the link of a video you like below. It will be shown here for every solve that uses this case.'));
   }
-  box.append(el('p', {}, el('a', { class: 'video-search', href: searchUrl(st.videoQuery), target: '_blank', rel: 'noopener' }, 'Search YouTube ↗')));
+  if (video) {
+    box.append(el('p', { class: 'hint' }, el('a', { href: searchUrl(st.videoQuery), target: '_blank', rel: 'noopener' }, 'Find a different video on YouTube ↗')));
+  } else {
+    box.append(el('p', {}, el('a', { class: 'video-search', href: searchUrl(st.videoQuery), target: '_blank', rel: 'noopener' }, 'Search YouTube ↗')));
+  }
   if (st.caseId) {
     const input = el('input', { type: 'text', placeholder: 'Paste a YouTube link (a time like &t=90 is kept)', 'aria-label': 'YouTube link for this case' });
     const msg = el('span', { class: 'hint', role: 'status' });

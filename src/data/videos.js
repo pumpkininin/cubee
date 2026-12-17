@@ -13,4 +13,5 @@
 //
 // Links pasted in the app are kept in that browser only (localStorage) and take priority.
 export const VIDEOS = {
+  'oll-23': 'https://www.youtube.com/watch?v=YvgWA5n7-y0',
 };
