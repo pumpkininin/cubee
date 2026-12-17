@@ -9,11 +9,10 @@ import {
   slotPosition, slots, solvedSlotKeys,
 } from './cube.js';
 import { ALGS } from './data/algs.js';
+import { pllId, pllName } from './cases.js';
 
 const SLOT_NAMES = { fr: 'front-right', fl: 'front-left', bl: 'back-left', br: 'back-right' };
 
-// The source data calls the Y permutation "U Permutation"; its algorithm is a Y perm.
-const PLL_FIXES = { U: { id: 'y', name: 'Y Permutation' } };
 
 const permCache = new Map();
 function permOf(text) {
@@ -244,11 +243,9 @@ function solvePLL(state) {
     }
   }
   if (!best) throw new Error('PLL: no algorithm matched (is the cube state valid?)');
-  const fix = PLL_FIXES[best.c.id] || {};
-  const id = fix.id || best.c.id;
-  const name = fix.name || best.c.name;
+  const name = pllName(best.c);
   return {
-    stage: 'PLL', title: 'PLL', caseId: `pll-${id}`, caseName: name,
+    stage: 'PLL', title: 'PLL', caseId: pllId(best.c), caseName: name,
     detail: [best.auf && `Turn the top (${best.auf}) first`, 'apply the algorithm', best.post && `finish with ${best.post}`].filter(Boolean).join(', ') + '.',
     setup: parseAlg(best.auf), alg: parseAlg(best.alg), post: parseAlg(best.post), moves: best.moves,
     alternatives: best.c.algs.filter((a) => a !== best.alg), before: state, after: best.s,

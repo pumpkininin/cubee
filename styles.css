@@ -12,6 +12,7 @@
   background: var(--bg);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; }
 .top { padding: 24px 32px 8px; max-width: 1400px; margin: 0 auto; }
 .top h1 { margin: 0; font-size: 28px; }
@@ -110,3 +111,10 @@ button.net-cell:disabled { opacity: 1; cursor: not-allowed; }
 .video-search { display: inline-block; padding: 9px 16px; background: #c4302b; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
 .video-search:hover { background: #a52824; }
 details summary { cursor: pointer; color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+/* top-down last-layer picture */
+.top-view { display: grid; grid-template-columns: calc(var(--n) * .45) repeat(3, var(--n)) calc(var(--n) * .45); grid-template-rows: calc(var(--n) * .45) repeat(3, var(--n)) calc(var(--n) * .45); gap: 2px; }
+.top-view .tv-face { border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
+.top-view .tv-side { border-radius: 2px; }
+[data-c=X] { background: #8d939c; }
+.draft-banner { margin: 0; background: #fff4d6; border: 1px solid #f0d58a; color: #6b4b00; padding: 10px 14px; border-radius: 10px; font-size: 14px; }

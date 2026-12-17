@@ -1,6 +1,30 @@
-import { VIDEOS } from './data/videos.js';
+// Finger-trick video links, one per case id, published in src/data/videos.json.
+// The admin page (admin.html) edits that file. While editing, its unsaved draft lives in
+// this browser's localStorage, and index.html?draft shows the draft instead.
 
-const KEY = (caseId) => `cubee.video.${caseId}`;
+export const VIDEOS_PATH = 'src/data/videos.json';
+export const DRAFT_KEY = 'cubee.admin.draft';
+
+let videos = {};
+
+/** Load the published links (and the admin draft when the page URL has ?draft). */
+export async function loadVideos({ useDraft = new URLSearchParams(location.search).has('draft') } = {}) {
+  try {
+    const res = await fetch(VIDEOS_PATH, { cache: 'no-cache' });
+    videos = res.ok ? await res.json() : {};
+  } catch {
+    videos = {};
+  }
+  if (useDraft) {
+    try {
+      const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (draft) videos = draft;
+    } catch {
+      // no draft
+    }
+  }
+  return videos;
+}
 
 /** Read a YouTube link: returns {id, start} or null. */
 export function parseYouTube(url) {
@@ -32,33 +56,9 @@ export function parseYouTube(url) {
   return { id, start };
 }
 
-export function videoFor(caseId) {
-  if (!caseId) return null;
-  let saved = null;
-  try {
-    saved = localStorage.getItem(KEY(caseId));
-  } catch {
-    // storage blocked
-  }
-  return parseYouTube(saved) || parseYouTube(VIDEOS[caseId]);
-}
+/** A tidy link for storing: https://www.youtube.com/watch?v=ID[&t=SECONDS]. */
+export const canonicalUrl = ({ id, start }) => `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}` : ''}`;
 
-export function saveVideo(caseId, url) {
-  try {
-    if (url) localStorage.setItem(KEY(caseId), url);
-    else localStorage.removeItem(KEY(caseId));
-  } catch {
-    // storage blocked
-  }
-}
-
-export const hasSavedVideo = (caseId) => {
-  try {
-    return !!localStorage.getItem(KEY(caseId));
-  } catch {
-    return false;
-  }
-};
-
+export const videoFor = (caseId) => (caseId ? parseYouTube(videos[caseId]) : null);
 export const embedUrl = ({ id, start }) => `https://www.youtube-nocookie.com/embed/${id}?rel=0${start ? `&start=${start}` : ''}`;
 export const searchUrl = (query) => `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;

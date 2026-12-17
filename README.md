@@ -10,9 +10,17 @@ For every step it shows:
 - **The solution**: the case name (for example *F2L 23*, *OLL 27*, *T Permutation*), the moves,
   set-up turns marked separately, and other algorithms for the same case. Play a step, or go
   move by move with the buttons or the ← → keys.
-- **A finger-trick video**: a YouTube search for that exact case, and a box to paste a video
-  link. A pasted video is embedded for every later solve that uses the same case (kept in your
-  browser). Videos for all users can be added in `src/data/videos.js`.
+- **A finger-trick video**: the video chosen for that case, embedded on the page. Cases without
+  a video show a YouTube search for that exact case.
+
+## Admin page: choosing the videos
+
+`admin.html` lists all 120 cases (cross, 41 F2L, 57 OLL, 21 PLL), each with a picture and its
+algorithm. Paste a YouTube link into each case and the video previews next to the list. A time
+in the link (`t=95`, `t=1m35s`) becomes the video's start time, so one long tutorial can cover
+many cases. Your edits stay as a draft in the browser until you **Publish**, which commits
+`src/data/videos.json` to GitHub (or download the file and commit it yourself). See
+[DEPLOY.md](DEPLOY.md).
 
 You can enter the cube as a scramble (or press **Random**), or paint the colours of a real cube
 on a flat net. Painted cubes are checked for impossible stickers, twisted corners, flipped edges
@@ -27,7 +35,8 @@ npm start          # or: python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
-Any static host works (GitHub Pages, Netlify…): publish the repository root.
+`npm run build` runs the tests and puts the deployable site in `dist/`. Deployment plan:
+[DEPLOY.md](DEPLOY.md).
 
 Share a solve with a link: `index.html#scramble=R%20U%20R'%20U'&cross=W`.
 
@@ -37,7 +46,7 @@ Share a solve with a link: `index.html#scramble=R%20U%20R'%20U'&cross=W`.
 npm test
 ```
 
-The tests check the move engine, the input validator, every algorithm in the data (each F2L
+The tests check the move engine, YouTube link reading, the GitHub publish call, the input validator, every algorithm in the data (each F2L
 algorithm only touches its own slot, each OLL algorithm keeps F2L) and full solves of random
 scrambles, step by step.
 
@@ -57,9 +66,13 @@ scrambles, step by step.
 | `src/solver.js` | CFOP solver |
 | `src/validate.js` | Checks a painted cube is solvable |
 | `src/cubeview.js`, `src/net.js` | 3D cube and flat net |
-| `src/app.js`, `index.html`, `styles.css` | The page |
+| `src/app.js`, `index.html`, `styles.css` | The solver page |
+| `src/admin.js`, `admin.html`, `admin.css` | The admin page for video links |
+| `src/cases.js` | The list of all cases and their pictures |
+| `src/video.js` | Loads video links, reads YouTube URLs |
 | `src/data/algs.js` | 41 F2L (all four slots), 57 OLL and 21 PLL cases |
-| `src/data/videos.js` | Built-in video links per case (empty to start) |
+| `src/data/videos.json` | Video link per case id (edited by the admin page) |
+| `tools/build.mjs` | Copies the site into `dist/` for deployment |
 | `tools/extract_algs.py` | Regenerates `algs.js` from the algorithm package |
 
 ## Credits

@@ -3,7 +3,7 @@ import { solveCFOP } from './solver.js';
 import { validateState } from './validate.js';
 import { CubeView } from './cubeview.js';
 import { renderNet } from './net.js';
-import { embedUrl, hasSavedVideo, saveVideo, searchUrl, videoFor } from './video.js';
+import { embedUrl, loadVideos, searchUrl, videoFor } from './video.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -291,31 +291,12 @@ function renderVideo(st) {
       referrerpolicy: 'strict-origin-when-cross-origin',
     }));
   } else {
-    box.append(el('p', { class: 'hint' }, 'No video is saved for this case yet. Search YouTube, then paste the link of a video you like below. It will be shown here for every solve that uses this case.'));
+    box.append(el('p', { class: 'hint' }, 'No video has been added for this case yet. You can search YouTube for one:'));
   }
   if (video) {
     box.append(el('p', { class: 'hint' }, el('a', { href: searchUrl(st.videoQuery), target: '_blank', rel: 'noopener' }, 'Find a different video on YouTube ↗')));
   } else {
     box.append(el('p', {}, el('a', { class: 'video-search', href: searchUrl(st.videoQuery), target: '_blank', rel: 'noopener' }, 'Search YouTube ↗')));
-  }
-  if (st.caseId) {
-    const input = el('input', { type: 'text', placeholder: 'Paste a YouTube link (a time like &t=90 is kept)', 'aria-label': 'YouTube link for this case' });
-    const msg = el('span', { class: 'hint', role: 'status' });
-    const save = () => {
-      const v = input.value.trim();
-      if (!v) return;
-      saveVideo(st.caseId, v);
-      if (!videoFor(st.caseId)) {
-        saveVideo(st.caseId, '');
-        msg.textContent = 'That is not a YouTube video link.';
-        return;
-      }
-      renderDetail();
-    };
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
-    const row = el('div', { class: 'row' }, input, el('button', { type: 'button', class: 'secondary', onclick: save }, video ? 'Replace' : 'Save'));
-    if (hasSavedVideo(st.caseId)) row.append(el('button', { type: 'button', class: 'secondary', onclick: () => { saveVideo(st.caseId, ''); renderDetail(); } }, 'Remove'));
-    box.append(row, msg);
   }
   return box;
 }
@@ -332,4 +313,10 @@ function loadFromHash() {
   }
 }
 window.addEventListener('hashchange', loadFromHash);
-loadFromHash();
+loadVideos().then(() => {
+  if (new URLSearchParams(location.search).has('draft')) {
+    document.querySelector('main').prepend(el('p', { class: 'draft-banner', role: 'note' },
+      'Preview: videos come from your unpublished admin draft. ', el('a', { href: 'index.html' }, 'Show the published videos')));
+  }
+  loadFromHash();
+});

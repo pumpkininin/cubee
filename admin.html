@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Cubee admin: finger-trick videos</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top admin-top">
+    <div>
+      <h1>Cubee admin</h1>
+      <p>Pick a finger-trick video for each case. The solver page shows it under every step that uses that case.</p>
+    </div>
+    <a href="index.html" class="back-link">← Back to the solver</a>
+  </header>
+
+  <main class="admin">
+    <section class="panel admin-bar" aria-label="Progress and publishing">
+      <div class="progress-wrap">
+        <div class="progress-text"><strong id="count-filled">0</strong> of <span id="count-total">0</span> cases have a video</div>
+        <div class="progress-groups" id="progress-groups"></div>
+      </div>
+      <div class="publish">
+        <span id="changes" class="changes" role="status" aria-live="polite"></span>
+        <a id="preview-app" class="button-like secondary" href="index.html?draft" target="_blank" rel="noopener">Preview in solver ↗</a>
+        <div class="menu">
+          <button type="button" id="more-btn" class="secondary" aria-haspopup="true" aria-expanded="false">File ▾</button>
+          <div class="menu-list" id="more-menu" hidden>
+            <button type="button" id="download">Download videos.json</button>
+            <button type="button" id="copy">Copy JSON</button>
+            <label class="menu-file">Import videos.json…<input type="file" id="import" accept="application/json,.json" hidden></label>
+            <button type="button" id="discard">Discard unpublished changes</button>
+          </div>
+        </div>
+        <button type="button" id="publish" class="primary">Publish…</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="filters">
+        <div class="seg" role="tablist" aria-label="Case group" id="group-tabs"></div>
+        <input type="search" id="search" placeholder="Search cases, e.g. OLL 27, sune, T perm" aria-label="Search cases">
+        <select id="filter" aria-label="Show">
+          <option value="all">All cases</option>
+          <option value="missing">Missing a video</option>
+          <option value="has">Has a video</option>
+          <option value="changed">Changed, not published</option>
+        </select>
+      </div>
+
+      <div class="admin-grid">
+        <ol class="case-list" id="case-list" aria-label="Cases"></ol>
+        <aside class="preview panel-inner" id="preview" aria-live="polite"></aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="publish-dialog" aria-labelledby="publish-title">
+    <form method="dialog" id="publish-form">
+      <h2 id="publish-title">Publish video links</h2>
+      <p class="hint">Saves <code>src/data/videos.json</code> to your GitHub repository as a commit. If your host deploys from GitHub, the live site updates a minute or two later.</p>
+      <div class="form-grid">
+        <label for="gh-repo">Repository</label>
+        <input id="gh-repo" type="text" placeholder="owner/repo" required>
+        <label for="gh-branch">Branch</label>
+        <input id="gh-branch" type="text" placeholder="main" required>
+        <label for="gh-token">GitHub token</label>
+        <div>
+          <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_…">
+          <p class="hint small">A fine-grained token with <b>Contents: read and write</b> on this repository only.
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create one ↗</a>.
+            It is sent only to api.github.com.</p>
+          <label class="check"><input type="checkbox" id="gh-remember"> Remember the token on this device</label>
+        </div>
+        <label for="gh-message">Commit message</label>
+        <input id="gh-message" type="text">
+      </div>
+      <p id="publish-status" class="hint" role="status" aria-live="polite"></p>
+      <div class="row dialog-actions">
+        <button type="button" id="publish-download" class="secondary">Download the file instead</button>
+        <span class="spacer"></span>
+        <button value="cancel" class="secondary" formnovalidate>Close</button>
+        <button type="button" id="publish-go" class="primary">Publish to GitHub</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="src/admin.js"></script>
+</body>
+</html>
