@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cubee timer</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('cubee.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="timer.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#15171c"/><g transform="translate(3 3)"><rect width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="8" width="7" height="7" rx="1.6" fill="#c41e3a"/><rect x="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect y="8" width="7" height="7" rx="1.6" fill="#0051ba"/><rect x="8" y="8" width="7" height="7" rx="1.6" fill="#fff"/><rect x="16" y="8" width="7" height="7" rx="1.6" fill="#ff6a13"/><rect y="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect x="8" y="16" width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="16" y="16" width="7" height="7" rx="1.6" fill="#c41e3a"/></g></svg><span>Cubee</span></a>
+      <div class="nav-links"><a href="index.html">Solver</a><a href="timer.html" aria-current="page">Timer</a><a href="admin.html">Videos</a></div>
+      <span class="nav-spacer"></span>
+      <button type="button" id="theme-toggle" class="icon-btn secondary" aria-label="Switch theme">☾</button>
+    </div>
+  </nav>
+
+  <main class="timer-page">
+    <section class="panel timer-main" aria-label="Timer">
+      <div class="scramble-bar">
+        <div class="scramble-label">Scramble</div>
+        <p id="scramble-text" class="scramble-text" aria-live="polite"></p>
+        <div class="scramble-actions">
+          <button type="button" id="new-scramble" class="secondary" title="New scramble (N)">↻ New</button>
+          <button type="button" id="copy-scramble" class="secondary">Copy</button>
+          <a id="solve-scramble" class="button-link secondary" href="index.html">Solve it with CFOP ↗</a>
+        </div>
+      </div>
+
+      <div id="timer-area" class="timer-area" data-state="idle" role="timer" aria-label="Timer: hold space or press and hold here, release to start">
+        <div id="time" class="time">0.00</div>
+        <p id="timer-hint" class="timer-hint">Hold <kbd>Space</kbd> (or press and hold here) until the time turns <b class="go">green</b>, then let go to start. Press any key or tap to stop.</p>
+        <div id="last-actions" class="last-actions" hidden>
+          <button type="button" id="last-ok" class="secondary" aria-pressed="true">OK</button>
+          <button type="button" id="last-plus2" class="secondary" aria-pressed="false">+2</button>
+          <button type="button" id="last-dnf" class="secondary" aria-pressed="false">DNF</button>
+          <button type="button" id="last-delete" class="secondary">Delete</button>
+        </div>
+      </div>
+      <p id="timer-status" class="sr-only" role="status" aria-live="polite"></p>
+
+      <div class="quick-stats" id="quick-stats"></div>
+    </section>
+
+    <aside class="timer-side">
+      <section class="panel">
+        <h2>Scrambled cube</h2>
+        <div id="scramble-net" class="scramble-net"></div>
+        <p class="hint">White on top, green in front.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Statistics</h2>
+        <table class="stats-table" id="stats-table">
+          <thead><tr><th scope="col"></th><th scope="col">Current</th><th scope="col">Best</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="history-head">
+          <h2>History <span id="history-count" class="pill">0</span></h2>
+          <div class="row small">
+            <button type="button" id="export-csv" class="secondary">Export CSV</button>
+            <button type="button" id="clear-all" class="secondary danger">Clear</button>
+          </div>
+        </div>
+        <ol id="history" class="history" reversed></ol>
+        <p id="history-empty" class="hint">No solves yet. Your times are saved in this browser.</p>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="src/theme.js"></script>
+  <script type="module" src="src/timer.js"></script>
+</body>
+</html>

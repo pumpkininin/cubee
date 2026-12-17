@@ -1,0 +1,59 @@
+.timer-page { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; }
+@media (max-width: 1000px) { .timer-page { grid-template-columns: 1fr; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.timer-main { display: flex; flex-direction: column; gap: 10px; min-height: calc(100vh - 140px); }
+.scramble-bar { text-align: center; }
+.scramble-label { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.scramble-text { font: 600 clamp(18px, 2.4vw, 28px)/1.45 var(--mono); margin: 8px auto 12px; max-width: 900px; word-spacing: .2em; }
+.scramble-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.button-link { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; background: var(--panel-2); font-size: 15px; }
+.button-link:hover { border-color: var(--accent); }
+
+.timer-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border-radius: var(--radius); padding: 30px 12px; user-select: none; -webkit-user-select: none; touch-action: none; cursor: pointer; min-height: 300px; -webkit-tap-highlight-color: transparent; }
+.time { font: 700 clamp(72px, 14vw, 190px)/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.03em; transition: color .12s; }
+.timer-area[data-state=holding] .time { color: var(--danger); }
+.timer-area[data-state=ready] .time { color: var(--ok); }
+.timer-hint { color: var(--muted); text-align: center; max-width: 520px; margin: 0; font-size: 15px; }
+.timer-hint .go { color: var(--ok); }
+kbd { font: 600 13px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; background: var(--panel-2); }
+.last-actions { display: flex; gap: 6px; }
+.last-actions button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+.quick-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 560px) { .quick-stats { grid-template-columns: repeat(2, 1fr); } }
+.tile { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.tile .k { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tile .v { font: 700 22px var(--mono); font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+.timer-side { display: grid; gap: 20px; min-width: 0; }
+.timer-side > * { min-width: 0; }
+.timer-side .panel { padding: 18px 20px; }
+.scramble-net { display: flex; justify-content: center; }
+.stats-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.stats-table th, .stats-table td { padding: 7px 4px; text-align: right; border-bottom: 1px solid var(--line); }
+.stats-table th:first-child, .stats-table td:first-child { text-align: left; color: var(--muted); font-weight: 600; font-family: inherit; }
+.stats-table thead th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.stats-table td { font-family: var(--mono); font-weight: 600; }
+.stats-table tr:last-child td { border-bottom: none; }
+
+.history-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.history-head h2 { margin: 0; display: flex; gap: 8px; align-items: center; }
+.row.small button { padding: 5px 10px; font-size: 13px; }
+button.danger { color: var(--danger); }
+.history { list-style: none; margin: 0; padding: 0; max-height: 460px; overflow: auto; }
+.history li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+.history li:last-child { border-bottom: none; }
+.history .n { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.history .t { font: 700 16px var(--mono); font-variant-numeric: tabular-nums; }
+.history .t.pb { color: var(--ok); }
+.history .meta { display: block; font: 12px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history .acts { display: flex; gap: 3px; }
+.history .acts button, .history .acts a { padding: 3px 7px; font-size: 12px; border-radius: 7px; }
+.history .acts a { text-decoration: none; border: 1px solid var(--line); color: var(--ink); }
+.history .acts button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+/* while the clock runs (and while it is armed), only the time is shown, full screen */
+body.timing { overflow: hidden; cursor: none; }
+body.timing .timer-area { position: fixed; inset: 0; z-index: 100; background: var(--bg); border-radius: 0; }
+body.timing .timer-hint, body.timing .last-actions { display: none; }

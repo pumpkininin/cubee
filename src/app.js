@@ -10,6 +10,7 @@ const el = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
     if (k === 'class') e.className = v;
+    else if (k.startsWith('aria-')) e.setAttribute(k, String(v));
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
     else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? '' : v);
   }
@@ -52,6 +53,18 @@ for (const c of ['W', 'Y', 'G', 'B', 'R', 'O']) {
       paintColor = c;
       $('palette').querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', b === e.currentTarget));
     },
+  }));
+}
+const STAGE_COLORS = { Cross: 'var(--c-cross)', F2L: 'var(--c-f2l)', OLL: 'var(--c-oll)', PLL: 'var(--c-pll)' };
+
+function setCrossColor(c) {
+  $('cross-color').value = c;
+  $('cross-swatches').querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', b.dataset.c === c));
+}
+for (const c of ['W', 'Y', 'G', 'B', 'R', 'O']) {
+  $('cross-swatches').append(el('button', {
+    type: 'button', class: 'swatch', role: 'radio', 'aria-checked': c === 'W', 'data-c': c,
+    'aria-label': `${COLOR_NAMES[c]} cross`, title: `${COLOR_NAMES[c]} cross`, onclick: () => setCrossColor(c),
   }));
 }
 $('paint-reset').addEventListener('click', () => { painted = SOLVED; drawPaintNet(); });
@@ -142,15 +155,16 @@ function showSolution(start, result, scrambleText) {
   $('result').hidden = false;
   if (!view) view = new CubeView($('cube3d'));
   $('summary').replaceChildren(
-    scrambleText ? el('span', {}, 'Scramble ', el('code', {}, scrambleText), '. ') : '',
-    `${moveCount(result.moves)} moves in ${steps.length} steps.`,
+    el('span', { class: 'pill' }, `${moveCount(result.moves)} moves`),
+    el('span', { class: 'pill' }, `${steps.length} steps`),
+    scrambleText ? el('code', { title: 'Scramble' }, scrambleText) : '',
   );
   const list = $('steps');
   list.replaceChildren();
   steps.forEach((st, s) => {
     const mini = el('div', { class: 'mini' });
     renderNet(mini, st.before, { size: 5, label: `Cube before ${st.title}` });
-    list.append(el('li', {}, el('button', { type: 'button', class: 'step', 'data-step': s, onclick: () => selectStep(s) },
+    list.append(el('li', {}, el('button', { type: 'button', class: 'step', 'data-step': s, 'data-stage': st.stage, onclick: () => selectStep(s) },
       mini,
       el('div', {},
         el('div', { class: 'tag' }, st.stage),
@@ -197,7 +211,7 @@ function updateButtons() {
   $('btn-fwd').disabled = pos === timeline.length;
   $('btn-step-start').disabled = pos === stepStart[current];
   $('btn-step-end').disabled = pos === stepStart[current + 1];
-  $('btn-play').textContent = playing === 'step' ? '⏸ Pause' : '▶ Play step';
+  $('btn-play').textContent = playing === 'step' ? '⏸ Pause' : '▶ Play';
   $('btn-play-all').textContent = playing === 'all' ? '⏸ Pause' : 'Play whole solve';
 }
 
@@ -250,6 +264,7 @@ function renderDetail() {
     }, moveToString(m))),
   );
   const body = [
+    el('span', { class: 'stage-tag', style: `background:${STAGE_COLORS[st.stage]}` }, st.stage),
     el('h3', {}, st.title),
     el('p', { class: 'case' }, st.caseName),
     el('p', {}, st.detail),
@@ -257,7 +272,7 @@ function renderDetail() {
   if (st.moves.length) {
     body.push(moveChips, el('p', { class: 'legend' }, 'Dashed moves are set-up turns or cube rotations. Click a move to see the cube before it; the blue one is next.'));
     if (st.alg.length && st.stage !== 'Cross') {
-      body.push(el('p', {}, 'Algorithm: ', el('code', {}, algToString(st.alg))));
+      body.push(el('p', { class: 'alg-line' }, 'Algorithm: ', el('code', {}, algToString(st.alg))));
     }
     if (st.alternatives?.length) {
       body.push(el('details', {}, el('summary', {}, `Other algorithms for this case (${st.alternatives.length})`),
@@ -305,7 +320,7 @@ function renderVideo(st) {
 
 function loadFromHash() {
   const params = new URLSearchParams(location.hash.slice(1));
-  if (params.get('cross')) $('cross-color').value = params.get('cross');
+  if (/^[WYGBRO]$/.test(params.get('cross') || '')) setCrossColor(params.get('cross'));
   if (params.get('scramble')) {
     $('scramble').value = params.get('scramble');
     setMode('scramble');

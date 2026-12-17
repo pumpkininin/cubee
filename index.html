@@ -4,28 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cubee: CFOP solver for the 3x3 cube</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('cubee.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
-    <h1>Cubee</h1>
-    <p>Step-by-step CFOP solutions for the 3x3 cube: cross, F2L, OLL and PLL, with a finger-trick video for each algorithm.</p>
+  <nav class="nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#15171c"/><g transform="translate(3 3)"><rect width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="8" width="7" height="7" rx="1.6" fill="#c41e3a"/><rect x="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect y="8" width="7" height="7" rx="1.6" fill="#0051ba"/><rect x="8" y="8" width="7" height="7" rx="1.6" fill="#fff"/><rect x="16" y="8" width="7" height="7" rx="1.6" fill="#ff6a13"/><rect y="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect x="8" y="16" width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="16" y="16" width="7" height="7" rx="1.6" fill="#c41e3a"/></g></svg><span>Cubee</span></a>
+      <div class="nav-links"><a href="index.html" aria-current="page">Solver</a><a href="timer.html">Timer</a><a href="admin.html">Videos</a></div>
+      <span class="nav-spacer"></span>
+      <button type="button" id="theme-toggle" class="icon-btn secondary" aria-label="Switch theme">☾</button>
+    </div>
+  </nav>
+  <header class="page-head">
+    <h1>CFOP solver</h1>
+    <p>Enter a scramble or paint your cube. Cubee solves it with CFOP (cross, F2L, OLL, PLL) and shows each step on a 3D cube, with a finger-trick video for every algorithm.</p>
   </header>
 
   <main>
-    <section class="panel" id="input-panel" aria-labelledby="input-title">
-      <h2 id="input-title">1. Your cube</h2>
-      <div class="tabs" role="tablist">
-        <button role="tab" id="tab-scramble" aria-selected="true" aria-controls="pane-scramble">Type a scramble</button>
-        <button role="tab" id="tab-paint" aria-selected="false" aria-controls="pane-paint">Paint the colours</button>
+    <section class="panel input-card" id="input-panel" aria-labelledby="input-title">
+      <div class="input-top">
+        <h2 id="input-title">Your cube</h2>
+        <div class="seg" role="tablist" aria-label="How to enter the cube">
+          <button role="tab" id="tab-scramble" aria-selected="true" aria-controls="pane-scramble">Scramble</button>
+          <button role="tab" id="tab-paint" aria-selected="false" aria-controls="pane-paint">Paint colours</button>
+        </div>
       </div>
 
       <div id="pane-scramble" role="tabpanel" aria-labelledby="tab-scramble">
-        <label for="scramble">Scramble, applied with white on top and green in front</label>
-        <div class="row">
-          <input id="scramble" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. R U R' U' F2 D L2 B' …">
-          <button id="random" type="button" class="secondary">Random</button>
+        <div class="scramble-box">
+          <input id="scramble" type="text" spellcheck="false" autocomplete="off" aria-label="Scramble" placeholder="Type a scramble, e.g. R U R' U' F2 D L2 B'">
+          <button id="random" type="button" class="secondary">🎲 Random</button>
         </div>
+        <p class="hint">The scramble is applied with white on top and green in front.</p>
       </div>
 
       <div id="pane-paint" role="tabpanel" aria-labelledby="tab-paint" hidden>
@@ -42,31 +53,28 @@
         </div>
       </div>
 
-      <div class="row solve-row">
-        <label for="cross-color">Cross colour</label>
-        <select id="cross-color">
-          <option value="W">White</option>
-          <option value="Y">Yellow</option>
-          <option value="G">Green</option>
-          <option value="B">Blue</option>
-          <option value="R">Red</option>
-          <option value="O">Orange</option>
-        </select>
-        <button id="solve" type="button" class="primary">Solve</button>
-        <span id="status" role="status" aria-live="polite"></span>
+      <div class="input-bottom">
+        <div class="swatches" role="radiogroup" aria-label="Cross colour" id="cross-swatches"><span>Cross colour</span></div>
+        <input type="hidden" id="cross-color" value="W">
+        <div class="solve-actions">
+          <span id="status" role="status" aria-live="polite"></span>
+          <button id="solve" type="button" class="primary">Solve</button>
+        </div>
       </div>
     </section>
 
     <section class="panel" id="result" aria-labelledby="result-title" hidden>
-      <h2 id="result-title">2. Solution</h2>
-      <p id="summary" class="summary"></p>
+      <div class="result-head">
+        <h2 id="result-title">Solution</h2>
+        <p id="summary" class="summary"></p>
+      </div>
       <div class="result-grid">
         <div class="viewer">
           <div id="cube3d"></div>
           <div class="controls" role="group" aria-label="Playback">
             <button id="btn-step-start" type="button" title="Start of this step" aria-label="Start of this step">⏮</button>
             <button id="btn-back" type="button" title="Back one move (←)" aria-label="Back one move">◀</button>
-            <button id="btn-play" type="button" title="Play this step (space)" aria-label="Play this step">▶ Play step</button>
+            <button id="btn-play" type="button" title="Play this step (space)" aria-label="Play this step">▶ Play</button>
             <button id="btn-fwd" type="button" title="Forward one move (→)" aria-label="Forward one move">▶</button>
             <button id="btn-step-end" type="button" title="End of this step" aria-label="End of this step">⏭</button>
           </div>
@@ -90,9 +98,10 @@
 
   <footer>
     Algorithms from <a href="https://speedcubedb.com/" target="_blank" rel="noopener">SpeedCubeDB</a>,
-    via <a href="https://github.com/moishy-r/moishy-cubing" target="_blank" rel="noopener">@moishy/algsets</a> (MIT). · <a href="admin.html">Admin</a>
+    via <a href="https://github.com/moishy-r/moishy-cubing" target="_blank" rel="noopener">@moishy/algsets</a> (MIT).
   </footer>
 
+  <script type="module" src="src/theme.js"></script>
   <script type="module" src="src/app.js"></script>
 </body>
 </html>

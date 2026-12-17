@@ -1,4 +1,4 @@
-# Cubee: CFOP solver for the 3x3 cube
+# Cubee: CFOP solver and timer for the 3x3 cube
 
 A web app that solves a 3x3 Rubik's cube with the CFOP method and walks you through it
 step by step: **Cross → F2L (4 pairs) → OLL → PLL**.
@@ -12,6 +12,20 @@ For every step it shows:
   move by move with the buttons or the ← → keys.
 - **A finger-trick video**: the video chosen for that case, embedded on the page. Cases without
   a video show a YouTube search for that exact case.
+
+## Timer
+
+`timer.html` is a speedcubing timer. It shows a random 20-move scramble and a picture of the
+scrambled cube. Hold **Space** (or press and hold on the timer on a phone) until the time turns
+green, then let go to start. Any key, click or tap stops it. While the clock runs, only the time
+is shown.
+
+Every solve is saved in the browser with its scramble. You get best single and the current and
+best ao5, ao12, ao50 and ao100 (WCA rules: drop the best and worst; two DNFs in an ao5 make it a
+DNF), +2 and DNF penalties, delete, CSV export, and a link that opens any scramble in the solver.
+Press **N** for a new scramble.
+
+All pages have a light and a dark theme (the moon/sun button; the default follows your system).
 
 ## Admin page: choosing the videos
 
@@ -47,7 +61,7 @@ Share a solve with a link: `index.html#scramble=R%20U%20R'%20U'&cross=W`.
 npm test
 ```
 
-The tests check the move engine, YouTube link reading, the GitHub publish call, the input validator, every algorithm in the data (each F2L
+The tests check the move engine, timer averages, YouTube link reading, the GitHub publish call, the input validator, every algorithm in the data (each F2L
 algorithm only touches its own slot, each OLL algorithm keeps F2L) and full solves of random
 scrambles, step by step.
 
@@ -69,6 +83,9 @@ scrambles, step by step.
 | `src/cubeview.js`, `src/net.js` | 3D cube and flat net |
 | `src/app.js`, `index.html`, `styles.css` | The solver page |
 | `src/admin.js`, `admin.html`, `admin.css` | The admin page for video links |
+| `src/timer.js`, `timer.html`, `timer.css` | The timer page |
+| `src/stats.js` | Timer averages (ao5, ao12…) and time formatting |
+| `src/theme.js` | Light/dark theme switch |
 | `src/cases.js` | The list of all cases and their pictures |
 | `src/video.js` | Loads video links, reads YouTube URLs |
 | `src/data/algs.js` | 41 F2L (all four slots), 57 OLL and 21 PLL cases |

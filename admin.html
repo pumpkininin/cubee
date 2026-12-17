@@ -5,16 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Cubee admin: finger-trick videos</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('cubee.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-  <header class="top admin-top">
-    <div>
-      <h1>Cubee admin</h1>
-      <p>Pick a finger-trick video for each case. The solver page shows it under every step that uses that case.</p>
+  <nav class="nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#15171c"/><g transform="translate(3 3)"><rect width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="8" width="7" height="7" rx="1.6" fill="#c41e3a"/><rect x="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect y="8" width="7" height="7" rx="1.6" fill="#0051ba"/><rect x="8" y="8" width="7" height="7" rx="1.6" fill="#fff"/><rect x="16" y="8" width="7" height="7" rx="1.6" fill="#ff6a13"/><rect y="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect x="8" y="16" width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="16" y="16" width="7" height="7" rx="1.6" fill="#c41e3a"/></g></svg><span>Cubee</span></a>
+      <div class="nav-links"><a href="index.html">Solver</a><a href="timer.html">Timer</a><a href="admin.html" aria-current="page">Videos</a></div>
+      <span class="nav-spacer"></span>
+      <button type="button" id="theme-toggle" class="icon-btn secondary" aria-label="Switch theme">☾</button>
     </div>
-    <a href="index.html" class="back-link">← Back to the solver</a>
+  </nav>
+  <header class="page-head">
+    <h1>Finger-trick videos</h1>
+    <p>Pick a YouTube video for each case. The solver shows it under every step that uses that case.</p>
   </header>
 
   <main class="admin">
@@ -88,6 +94,7 @@
     </form>
   </dialog>
 
+  <script type="module" src="src/theme.js"></script>
   <script type="module" src="src/admin.js"></script>
 </body>
 </html>
