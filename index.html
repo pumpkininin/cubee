@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cubee: CFOP solver for the 3x3 cube</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Cubee</h1>
+    <p>Step-by-step CFOP solutions for the 3x3 cube: cross, F2L, OLL and PLL, with a finger-trick video for each algorithm.</p>
+  </header>
+
+  <main>
+    <section class="panel" id="input-panel" aria-labelledby="input-title">
+      <h2 id="input-title">1. Your cube</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-scramble" aria-selected="true" aria-controls="pane-scramble">Type a scramble</button>
+        <button role="tab" id="tab-paint" aria-selected="false" aria-controls="pane-paint">Paint the colours</button>
+      </div>
+
+      <div id="pane-scramble" role="tabpanel" aria-labelledby="tab-scramble">
+        <label for="scramble">Scramble, applied with white on top and green in front</label>
+        <div class="row">
+          <input id="scramble" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. R U R' U' F2 D L2 B' …">
+          <button id="random" type="button" class="secondary">Random</button>
+        </div>
+      </div>
+
+      <div id="pane-paint" role="tabpanel" aria-labelledby="tab-paint" hidden>
+        <p class="hint">Hold the cube with the <b>white centre on top</b> and the <b>green centre in front</b>. Pick a colour, then click stickers to paint them.</p>
+        <div class="paint">
+          <div id="paint-net"></div>
+          <div>
+            <div class="palette" id="palette" role="radiogroup" aria-label="Paint colour"></div>
+            <div class="row small-gap">
+              <button id="paint-reset" type="button" class="secondary">Reset to solved</button>
+              <button id="paint-from-scramble" type="button" class="secondary">Copy from scramble</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row solve-row">
+        <label for="cross-color">Cross colour</label>
+        <select id="cross-color">
+          <option value="W">White</option>
+          <option value="Y">Yellow</option>
+          <option value="G">Green</option>
+          <option value="B">Blue</option>
+          <option value="R">Red</option>
+          <option value="O">Orange</option>
+        </select>
+        <button id="solve" type="button" class="primary">Solve</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">2. Solution</h2>
+      <p id="summary" class="summary"></p>
+      <div class="result-grid">
+        <div class="viewer">
+          <div id="cube3d"></div>
+          <div class="controls" role="group" aria-label="Playback">
+            <button id="btn-step-start" type="button" title="Start of this step" aria-label="Start of this step">⏮</button>
+            <button id="btn-back" type="button" title="Back one move (←)" aria-label="Back one move">◀</button>
+            <button id="btn-play" type="button" title="Play this step (space)" aria-label="Play this step">▶ Play step</button>
+            <button id="btn-fwd" type="button" title="Forward one move (→)" aria-label="Forward one move">▶</button>
+            <button id="btn-step-end" type="button" title="End of this step" aria-label="End of this step">⏭</button>
+          </div>
+          <div class="controls">
+            <button id="btn-play-all" type="button" class="secondary">Play whole solve</button>
+            <label class="speed">Speed <input id="speed" type="range" min="1" max="5" value="3"></label>
+            <button id="btn-view" type="button" class="secondary" title="Reset the camera">Reset view</button>
+          </div>
+          <p class="hint">Drag the cube to look around. The flat view shows every side:</p>
+          <div id="net-now"></div>
+        </div>
+
+        <div class="steps-col">
+          <ol id="steps" class="steps"></ol>
+        </div>
+
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Algorithms from <a href="https://speedcubedb.com/" target="_blank" rel="noopener">SpeedCubeDB</a>,
+    via <a href="https://github.com/moishy-r/moishy-cubing" target="_blank" rel="noopener">@moishy/algsets</a> (MIT).
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
