@@ -35,7 +35,8 @@ npm start          # or: python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
-`npm run build` runs the tests and puts the deployable site in `dist/`. Deployment plan:
+`npm run build` runs the tests and puts the deployable site in `dist/`. Pushes to `main` deploy
+it to GitHub Pages automatically (`.github/workflows/deploy.yml`). Setup steps:
 [DEPLOY.md](DEPLOY.md).
 
 Share a solve with a link: `index.html#scramble=R%20U%20R'%20U'&cross=W`.

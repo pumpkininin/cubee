@@ -7,44 +7,40 @@ by making a commit on GitHub, so the host only has to **redeploy whenever `main`
 ```
  admin.html ──Publish──▶ GitHub commit (src/data/videos.json on main)
                                  │
-                                 ▼  push triggers a build
-                         Host runs `npm run build` (tests, then copies the site to dist/)
+                                 ▼  push to main starts .github/workflows/deploy.yml
+                         GitHub Actions runs `npm run build` (tests, then copies the site to dist/)
                                  │
                                  ▼
-                         Live site serves dist/ (about 1–2 minutes later)
+                         GitHub Pages serves dist/ (about 1–2 minutes later)
 ```
 
-## Choosing a host
+## Host: GitHub Pages (recommended)
 
-The repository `pumpkininin/cubee` is **private**.
+The repository `pumpkininin/cubee` is public, so GitHub Pages is free. Everything stays on
+GitHub: the code, the video links the admin page commits, and the deploys. The workflow
+`.github/workflows/deploy.yml` is already in the repository.
 
-| Host | Private repo | Cost | Notes |
-| --- | --- | --- | --- |
-| **Cloudflare Pages** (recommended) | Yes | Free | Deploys on every push, a preview link for every branch, and can lock `/admin.html` behind a login (Cloudflare Access, free for small teams). |
-| Netlify | Yes | Free tier | Similar. The free tier has a monthly build-minute limit, which is plenty here. |
-| Vercel | Yes | Free tier (personal use) | Similar. The hobby plan is for non-commercial use. |
-| GitHub Pages | Needs a paid GitHub plan, or a public repo | Free if public | Simplest if you are happy to make the repo public. |
+### One-time setup
 
-Recommendation: **Cloudflare Pages**. It is free with a private repo, needs no config file, and
-is the only one of these that can protect the admin page with a login at no cost.
+1. **Make a `main` branch.** Right now the only branch is `claude/clever-goldberg-gps81d`.
+   Create `main` from it (open a pull request and merge it, or create the branch on GitHub), then
+   make `main` the default branch: *Settings → General → Default branch*.
+2. **Turn on Pages:** *Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
+3. **First deploy:** push to `main`, or run the workflow by hand from *Actions → Deploy to GitHub
+   Pages → Run workflow*. When it finishes, the site is at
+   **`https://pumpkininin.github.io/cubee/`** and the admin page at
+   `https://pumpkininin.github.io/cubee/admin.html`.
+4. **Custom domain (optional):** *Settings → Pages → Custom domain*.
 
-## Steps (Cloudflare Pages)
+Every push to `main` then runs the tests and redeploys. If a test fails, the deploy stops and the
+live site keeps the previous version.
 
-1. **Make a `main` branch.** Right now the only branch is `claude/clever-goldberg-gps81d`. Merge
-   it into a new `main` (for example open a pull request and merge it, or create `main` from it on
-   GitHub), and set `main` as the default branch in the repository settings.
-2. **Create the project.** In the Cloudflare dashboard, open *Workers & Pages* → *Create* →
-   *Pages* → *Connect to Git*. Authorise GitHub for just this repository and pick
-   `pumpkininin/cubee`.
-3. **Build settings:**
-   - Production branch: `main`
-   - Framework preset: *None*
-   - Build command: `npm run build` (runs the tests first, so a broken change never goes live)
-   - Build output directory: `dist`
-   - Environment variable (optional): `NODE_VERSION` = `22`
-4. **Deploy.** The site goes live at `https://<project-name>.pages.dev`. Every later push to
-   `main` redeploys it, and every other branch gets its own preview link.
-5. **Custom domain (optional):** in the Pages project, *Custom domains* → *Set up a domain*.
+### Other hosts
+
+Cloudflare Pages, Netlify or Vercel also work: connect the repository, build command
+`npm run build`, output directory `dist`. The main reason to choose Cloudflare Pages is if you want
+to put a login on the admin page (Cloudflare Access, free for small teams). GitHub Pages cannot
+do that, and it is not needed (see below).
 
 ## Admin page and publishing videos
 
@@ -56,8 +52,8 @@ is the only one of these that can protect the admin page with a login at no cost
    Fine-grained tokens*): resource owner `pumpkininin`, *Only select repositories* →
    `cubee`, *Repository permissions* → **Contents: Read and write**, and an expiry date.
 4. In the admin page press **Publish…**, check that the repository is `pumpkininin/cubee` and the
-   branch is `main`, paste the token, and publish. This commits `src/data/videos.json`, and the
-   host redeploys about a minute later.
+   branch is `main`, paste the token, and publish. This commits `src/data/videos.json`. The
+   commit starts the deploy workflow, and the live site updates about a minute or two later.
 
 No token? Use *File → Download videos.json* and commit the file to `src/data/videos.json`
 yourself, with GitHub's web editor or git.
@@ -69,9 +65,11 @@ repository, and that token exists only in your browser. It is sent only to `api.
 is stored only if you tick *Remember the token on this device*. Visitors who open
 `admin.html` can browse the list, but they cannot publish.
 
-To hide it anyway, use Cloudflare Access: *Zero Trust* → *Access* → *Applications* → *Add an
-application* → *Self-hosted*, with the path `admin.html` on your site's domain and a policy that
-allows only your email address.
+Because the repository is public, anyone can read `videos.json` and the code, but only people
+with write access to the repository (you, or a token you create) can change them.
+
+To hide the admin page behind a login as well, host on Cloudflare Pages instead and add a
+Cloudflare Access rule for the path `admin.html`.
 
 ## Running it locally
 
