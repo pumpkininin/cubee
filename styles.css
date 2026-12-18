@@ -56,7 +56,7 @@ code { font-family: var(--mono); }
 .nav-links a[aria-current=page] { color: var(--accent); background: var(--accent-soft); }
 .nav-spacer { flex: 1; }
 .icon-btn { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border-radius: 10px; font-size: 18px; }
-@media (max-width: 640px) { .nav-inner { padding: 8px 10px; gap: 6px; } .brand span { display: none; } .nav-links { overflow-x: auto; } .nav-links a { padding: 7px 7px; font-size: 13.5px; white-space: nowrap; } .icon-btn { flex: none; } }
+@media (max-width: 640px) { .nav-inner { padding: 8px 10px; gap: 6px; } .brand span { display: none; } .nav-links { overflow-x: auto; min-width: 0; scrollbar-width: none; } .nav-links a { padding: 7px 7px; font-size: 13.5px; white-space: nowrap; } .icon-btn { flex: none; } }
 
 /* ---- page frame ----------------------------------------------------------------- */
 .page-head { max-width: 1400px; width: 100%; margin: 0 auto; padding: 26px 28px 6px; }

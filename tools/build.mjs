@@ -7,7 +7,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFi
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
-const FILES = ['index.html', 'algorithms.html', 'admin.html', 'timer.html', 'styles.css', 'algorithms.css', 'admin.css', 'timer.css', 'src'];
+const FILES = ['index.html', 'algorithms.html', 'admin.html', 'timer.html', 'practice.html', 'styles.css', 'algorithms.css', 'admin.css', 'timer.css', 'practice.css', 'src'];
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
 for (const f of FILES) cpSync(f, `dist/${f}`, { recursive: true });

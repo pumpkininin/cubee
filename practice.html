@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cubee practice: drill F2L, OLL and PLL cases</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('cubee.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="algorithms.css">
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><svg viewBox="0 0 30 30" width="28" height="28" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#15171c"/><g transform="translate(3 3)"><rect width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="8" width="7" height="7" rx="1.6" fill="#c41e3a"/><rect x="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect y="8" width="7" height="7" rx="1.6" fill="#0051ba"/><rect x="8" y="8" width="7" height="7" rx="1.6" fill="#fff"/><rect x="16" y="8" width="7" height="7" rx="1.6" fill="#ff6a13"/><rect y="16" width="7" height="7" rx="1.6" fill="#009e60"/><rect x="8" y="16" width="7" height="7" rx="1.6" fill="#ffd500"/><rect x="16" y="16" width="7" height="7" rx="1.6" fill="#c41e3a"/></g></svg><span>Cubee</span></a>
+      <div class="nav-links"><a href="index.html">Solver</a><a href="algorithms.html">Algorithms</a><a href="practice.html" aria-current="page">Practice</a><a href="timer.html">Timer</a><a href="admin.html">Videos</a></div>
+      <span class="nav-spacer"></span>
+      <button type="button" id="theme-toggle" class="icon-btn secondary" aria-label="Switch theme">☾</button>
+    </div>
+  </nav>
+  <header class="page-head">
+    <h1>Practice</h1>
+    <p>Pick the algorithms you want to drill. For each one you get setup moves that turn a solved cube into that case. Do them on your cube, solve the case, then check the answer.</p>
+  </header>
+
+  <main>
+    <!-- step 1: choose cases -->
+    <section id="picker" aria-label="Choose cases">
+      <div class="panel algo-bar">
+        <div class="algo-row">
+          <div class="seg stage-seg" role="tablist" aria-label="Step" id="stage-tabs"></div>
+        </div>
+        <div class="algo-row">
+          <div class="chips" id="subset-chips" role="group" aria-label="Select a whole group"></div>
+        </div>
+        <div class="algo-row">
+          <button type="button" class="secondary" id="sel-all">Select all</button>
+          <button type="button" class="secondary" id="sel-learned" title="Select the cases you marked as learned on the Algorithms page">Only learned</button>
+          <button type="button" class="secondary" id="sel-none">Clear this step</button>
+          <span class="hint" id="stage-count" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div id="tiles"></div>
+      <div class="start-bar panel">
+        <div>
+          <strong id="sel-total">0 cases selected</strong>
+          <div class="hint" id="sel-detail"></div>
+        </div>
+        <button type="button" class="secondary" id="sel-clear-all">Clear all</button>
+        <button type="button" class="primary" id="start" disabled>Start practice ▶</button>
+      </div>
+    </section>
+
+    <!-- step 2: drill -->
+    <section id="drill" class="panel" aria-label="Practice" hidden>
+      <div class="drill-top">
+        <button type="button" class="secondary" id="change">← Change cases</button>
+        <span class="pill" id="progress" role="status" aria-live="polite"></span>
+        <span class="nav-spacer"></span>
+        <label class="check"><input type="checkbox" id="opt-picture" checked> Show the case picture</label>
+        <label class="check" title="Turn the top layer a random amount before and after, so the case comes up from any side"><input type="checkbox" id="opt-auf" checked> Random U turns</label>
+      </div>
+
+      <div class="drill-grid">
+        <div class="drill-main">
+          <div class="setup-box">
+            <div class="setup-label">Setup · start from a solved cube, <b>yellow on top, green in front</b></div>
+            <div class="setup-moves" id="setup-moves" aria-label="Setup moves"></div>
+            <div class="setup-actions">
+              <button type="button" class="secondary" id="copy">Copy</button>
+              <button type="button" class="secondary" id="again" title="Same case, new setup">↻ New setup</button>
+              <span class="hint" id="setup-count"></span>
+            </div>
+          </div>
+
+          <div class="answer" id="answer" hidden></div>
+
+          <div class="drill-buttons">
+            <button type="button" class="secondary big" id="reveal">Show answer <kbd>A</kbd></button>
+            <button type="button" class="primary big" id="next">Next case <kbd>Space</kbd></button>
+          </div>
+        </div>
+
+        <div class="drill-cube">
+          <div id="cube-wrap">
+            <div id="cube3d"></div>
+            <div class="controls">
+              <button type="button" class="secondary" id="watch-setup" title="Start from solved and play the setup moves">▶ Watch setup</button>
+              <button type="button" class="secondary" id="watch-answer" hidden>▶ Play answer</button>
+            </div>
+            <p class="hint cube-hint">This is the case you should have after the setup. Drag to look around.</p>
+          </div>
+          <div class="cube-hidden" id="cube-hidden" hidden>
+            <p><b>Picture hidden.</b> Recognise the case on your own cube.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="src/theme.js"></script>
+  <script type="module" src="src/practice.js"></script>
+</body>
+</html>

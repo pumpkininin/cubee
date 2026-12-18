@@ -21,6 +21,18 @@ Ua, Ub, H and Z). Filter by shape, search by name or moves, and tick cases as *l
 the browser). Opening a case plays it on a 3D cube from the case to solved, lets you switch between
 its alternative algorithms, and shows its finger-trick video. Each solver step links to its case.
 
+## Practice
+
+`practice.html` drills the cases you choose. Tap cases (or a whole group, the cases you marked as
+learned, or everything in a step) and press **Start practice**. Each case comes with **setup
+moves**: from a solved cube held with yellow on top and green in front, they make that case. The
+setup uses face turns only, with a random top-layer turn before and after, and is built from one of
+the case's algorithms picked at random, so it doesn't always spell out the answer. Solve it, then
+press **A** to see the case name and algorithm (with the top-layer turn to do first, if any) and
+**Space** for the next case. The cases come in a shuffled order and each one appears once a round.
+The 3D cube shows what the setup should give you; hide it to practise recognising the case. F2L
+cases are set up in the front-right slot.
+
 ## Timer
 
 `timer.html` is a speedcubing timer. It shows a random 20-move scramble and a picture of the
@@ -94,6 +106,8 @@ scrambles, step by step.
 | `src/app.js`, `index.html`, `styles.css` | The solver page |
 | `src/admin.js`, `admin.html`, `admin.css` | The admin page for video links |
 | `src/algorithms.js`, `algorithms.html`, `algorithms.css` | The algorithm list |
+| `src/practice.js`, `practice.html`, `practice.css` | The practice page |
+| `src/practice-core.js` | Setup moves for a case, face-turn rewriting, which U turn an answer needs |
 | `src/timer.js`, `timer.html`, `timer.css` | The timer page |
 | `src/stats.js` | Timer averages (ao5, ao12…) and time formatting |
 | `src/theme.js` | Light/dark theme switch |

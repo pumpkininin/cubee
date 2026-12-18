@@ -1,6 +1,7 @@
 // Every case the solver can show, with a stable id used for video links.
 
-import { CORNERS, EDGES, GEOM, SOLVED, applyMoves, invertAlg, isPieceSolved, parseAlg } from './cube.js';
+import { CORNERS, EDGES, GEOM, applyMoves, invertAlg, isPieceSolved, parseAlg } from './cube.js';
+import { START, rotationsOf, toFaceMoves } from './practice-core.js';
 import { ALGS } from './data/algs.js';
 
 // The source data calls the Y permutation "U Permutation"; its algorithm is a Y perm.
@@ -8,16 +9,14 @@ export const PLL_FIXES = { U: { id: 'y', name: 'Y Permutation' } };
 export const pllId = (c) => `pll-${(PLL_FIXES[c.id] || c).id}`;
 export const pllName = (c) => (PLL_FIXES[c.id] || c).name;
 
-const ORIENTATIONS = ['', 'x', 'x2', "x'", 'z', "z'"].flatMap((a) => ['', 'y', 'y2', "y'"].map((b) => `${a} ${b}`.trim()));
-
-/** The cube a case algorithm solves, held with yellow on top and green in front. */
+/**
+ * The cube a case algorithm solves, held with yellow on top and green in front: the grip
+ * the algorithm starts from. (If the algorithm turns the whole cube, by a rotation or a wide
+ * turn, doing it from here ends with the cube solved but held another way.)
+ */
 export function caseState(alg) {
-  const s = applyMoves(applyMoves(SOLVED, 'z2'), invertAlg(parseAlg(alg)));
-  for (const r of ORIENTATIONS) {
-    const t = r ? applyMoves(s, r) : s;
-    if (t[4] === 'Y' && t[22] === 'G') return t;
-  }
-  return s;
+  const moves = parseAlg(alg);
+  return applyMoves(START, toFaceMoves([...rotationsOf(moves), ...invertAlg(moves)]));
 }
 
 // Two-look OLL, step 1 (orient the edges). Not in the source data; checked by the tests.
@@ -46,10 +45,8 @@ export const TWO_LOOK = [
   { title: '4. Permute the edges', ids: ['pll-ua', 'pll-ub', 'pll-h', 'pll-z'] },
 ];
 
-/** The cube a case algorithm starts from, in the same frame the algorithm ends in (yellow up). */
-export function setupState(alg) {
-  return applyMoves(applyMoves(SOLVED, 'z2'), invertAlg(parseAlg(alg)));
-}
+/** The cube a case algorithm starts from, for playing it move by move (same as caseState). */
+export const setupState = caseState;
 
 // Turn the whole cube so a slot sits at front-right, for drawing F2L cases.
 const SLOT_VIEW = { fr: '', fl: "y'", bl: 'y2', br: 'y' };
